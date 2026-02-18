@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prop Firm Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>PropDash</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#" class="nav-link active" data-section="dashboard"><i class="fa-solid fa-house"></i> Dashboard</a>
+                <!-- <a href="#" class="nav-link" data-section="accounts"><i class="fa-solid fa-wallet"></i> Accounts</a> -->
+                <a href="#" class="nav-link" data-section="analytics"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
+                <!-- <a href="#" class="nav-link" data-section="settings"><i class="fa-solid fa-gear"></i> Settings</a> -->
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <!-- <div class="search-bar">
+                    <i class="fa-solid fa-search"></i>
+                    <input type="text" placeholder="Search leads...">
+                </div> -->
+                <div class="user-profile">
+                    <span>Admin</span>
+                    <div class="avatar">A</div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard-section" class="content-section">
+            <div class="section-title">Overview</div>
+            <div class="stats-cards">
+                <div class="card">
+                    <div class="card-icon blue"><i class="fa-solid fa-users"></i></div>
+                    <div class="card-info">
+                        <h3>Total Leads</h3>
+                        <p id="total-users">Loading...</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon green"><i class="fa-solid fa-message"></i></div>
+                    <div class="card-info">
+                        <h3>Active Chats</h3>
+                        <p id="active-chats">Loading...</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon purple"><i class="fa-solid fa-calendar-day"></i></div>
+                    <div class="card-info">
+                        <h3>New Today</h3>
+                        <p id="new-today">Loading...</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-icon blue"><i class="fa-solid fa-check-circle"></i></div>
+                    <div class="card-info">
+                        <h3>Queries Resolved</h3>
+                        <p id="queries-resolved">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-title">User Data</div>
+            <div class="data-table-section">
+                <div class="section-header">
+                    <h2>All Entries</h2>
+                    <div class="search-bar-table">
+                        <i class="fa-solid fa-search"></i>
+                        <input type="text" id="search-input" placeholder="Search by email or phone...">
+                    </div>
+                    <button class="btn-refresh" id="refresh-btn"><i class="fa-solid fa-rotate-right"></i>
+                        Refresh</button>
+                </div>
+                <div class="table-responsive">
+                    <table id="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Message</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            </div>
+
+            <!-- Query View Section -->
+            <div id="query-section" class="content-section" style="display: none;">
+                <div class="section-header">
+                    <button class="btn-back" id="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</button>
+                    <button class="btn-close-all-queries" id="close-all-btn"><i class="fa-solid fa-times-circle"></i> Close All Queries</button>
+                </div>
+                <div class="query-view-card">
+                    <h2>All Queries</h2>
+                    <div id="query-list-content"></div>
+                </div>
+            </div>
+
+            <!-- Analytics Section -->
+            <div id="analytics-section" class="content-section" style="display: none;">
+                <div class="section-title">Analytics</div>
+                <div class="analytics-grid">
+                    <div class="chart-card">
+                        <h3>Query Status Distribution</h3>
+                        <canvas id="pieChart"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Open vs Closed Queries</h3>
+                        <canvas id="barChart"></canvas>
+                    </div>
+                    <div class="chart-card full-width">
+                        <h3>Closed Queries - Last 7 Days</h3>
+                        <canvas id="histogramChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Edit Entry</h2>
+            <form id="edit-form">
+                <!-- Form fields injected via JS -->
+                <div id="modal-fields"></div>
+                <button type="submit" class="btn-save">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Query Modal -->
+    <div id="query-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-query-modal">&times;</span>
+            <h2 id="query-modal-title">Query</h2>
+            <div id="query-modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Loader -->
+    <div id="page-loader" class="page-loader">
+        <div class="loader-spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
